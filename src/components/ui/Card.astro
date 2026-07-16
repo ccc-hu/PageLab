@@ -66,6 +66,8 @@ const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
     color: inherit;
     break-inside: avoid;
     margin-bottom: var(--spacing-6);
+    /* 限制重绘范围：卡片的 layout/paint 不会泄露到外面 */
+    contain: layout style;
   }
 
   .card:hover {
@@ -74,11 +76,7 @@ const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
     box-shadow: var(--shadow-md);
   }
 
-  .card:hover .card-cover-img:not(.loaded) + .card-cover-placeholder,
-  .card:hover .card-cover-img.loaded {
-    /* hover 时图片放大 */
-  }
-
+  /* Hover 时的 scale：只在鼠标进入时才用 will-change，避免空跑 */
   .card:hover .card-cover-img.loaded {
     transform: scale(1.03);
   }
@@ -91,6 +89,8 @@ const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
     position: relative;
     overflow: hidden;
     background-color: var(--color-bg-subtle);
+    /* cover 内部改动不影响外面 */
+    contain: paint;
   }
 
   /* 不同分类不同 cover 比例，让瀑布流真的"参差"
@@ -116,7 +116,8 @@ const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
     overflow: hidden;
   }
 
-  /* Shimmer 动画：小红书风格高光带扫过 */
+  /* Shimmer 动画：小红书风格高光带扫过
+     默认暂停（避免持续重绘），加 .is-loading 时才动 */
   .card-cover-shimmer {
     position: absolute;
     inset: 0;
@@ -127,6 +128,12 @@ const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
       transparent 100%
     );
     animation: shimmer 1.8s ease-in-out infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+
+  .card-cover.is-loading .card-cover-shimmer {
+    animation-play-state: running;
   }
 
   @keyframes shimmer {

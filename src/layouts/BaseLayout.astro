@@ -75,27 +75,33 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <script>
       // 图片加载状态管理：
-      // - 加载成功 → img 加 .loaded（淡入）
+      // - 加载成功 → img 加 .loaded（淡入），shimmer 停止
       // - 加载失败 → .card-cover 加 .has-error（显示 fallback）
+      // - 加载中 → .card-cover 加 .is-loading（shimmer 启动）
       // - 容器高度由 aspect-ratio 提前固定，避免回流
       const init = () => {
         const imgs = document.querySelectorAll<HTMLImageElement>('.card-cover-img, .article-cover-img');
         imgs.forEach((img) => {
+          const cover = img.closest('.card-cover, .article-cover');
           // 已加载完的（缓存）
           if (img.complete) {
             if (img.naturalHeight > 0) {
               img.classList.add('loaded');
             } else {
-              const cover = img.closest('.card-cover, .article-cover');
               cover?.classList.add('has-error');
             }
             return;
           }
+          // 还没加载完：启动 shimmer
+          cover?.classList.add('is-loading');
           // 加载成功
-          img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+          img.addEventListener('load', () => {
+            cover?.classList.remove('is-loading');
+            img.classList.add('loaded');
+          }, { once: true });
           // 加载失败 → 显示 fallback
           img.addEventListener('error', () => {
-            const cover = img.closest('.card-cover, .article-cover');
+            cover?.classList.remove('is-loading');
             cover?.classList.add('has-error');
           }, { once: true });
         });

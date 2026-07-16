@@ -63,10 +63,13 @@ const isActive = (href: string) => path === href;
     height: 72px;
     background-color: transparent;
     backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
     transition: background-color var(--duration-base) var(--ease-out),
                 backdrop-filter var(--duration-base) var(--ease-out),
                 border-color var(--duration-base) var(--ease-out);
     border-bottom: 1px solid transparent;
+    /* GPU 加速：固定元素用 transform 提升到独立层 */
+    transform: translateZ(0);
   }
 
   .site-header[data-scrolled="true"] {

@@ -10,7 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pagelab.example.com',
+  site: 'https://ccc-hu.github.io',
+  base: '/PageLab',
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

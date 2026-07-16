@@ -11,7 +11,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ccc-hu.github.io',
-  base: '/PageLab',
+  // dev 时 base 为 '/'，生产环境通过 BASE_PATH env 配置（GitHub Pages = /PageLab）
+  base: process.env.BASE_PATH || '/',
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

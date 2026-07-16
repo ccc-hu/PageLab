@@ -80,8 +80,18 @@ const categoryLabels: Record<string, string> = {
 
     <!-- 封面 -->
     <div class="article-cover">
-      <div class="article-cover-placeholder" aria-hidden="true"></div>
+      <div class="article-cover-placeholder" aria-hidden="true">
+        <div class="article-cover-shimmer"></div>
+      </div>
       <img src={coverUrl} alt={entry.data.title} loading="eager" class="article-cover-img" />
+      <div class="article-cover-fallback" aria-hidden="true">
+        <svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        <span class="fallback-text">图片加载失败</span>
+      </div>
     </div>
 
     <!-- 正文 -->
@@ -183,6 +193,24 @@ const categoryLabels: Record<string, string> = {
         color-mix(in oklab, var(--color-bg-subtle) 70%, var(--color-border)) 100%
       );
     transition: opacity var(--duration-base) var(--ease-out);
+    overflow: hidden;
+  }
+
+  .article-cover-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--color-bg-elevated) 50%, transparent) 50%,
+      transparent 100%
+    );
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
   }
 
   .article-cover-img {
@@ -197,6 +225,48 @@ const categoryLabels: Record<string, string> = {
 
   .article-cover-img.loaded {
     opacity: 1;
+  }
+
+  .article-cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    color: var(--color-fg-subtle);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--color-bg-subtle) 70%, var(--color-bg-elevated)) 0%,
+        var(--color-bg-subtle) 50%,
+        color-mix(in oklab, var(--color-bg-subtle) 70%, var(--color-border)) 100%
+      );
+  }
+
+  .article-cover.has-error .article-cover-placeholder,
+  .article-cover.has-error .article-cover-img {
+    display: none;
+  }
+
+  .article-cover.has-error .article-cover-fallback {
+    display: flex;
+  }
+
+  .fallback-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.6;
+  }
+
+  .fallback-text {
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+  }
+
+  .article-cover-img.loaded ~ .article-cover-placeholder {
+    opacity: 0;
   }
 
   .article-content {

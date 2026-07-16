@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- PageLab symbol mark: P + page corner + crosshair -->
+  <rect x="8" y="8" width="104" height="104" rx="12" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <rect x="16" y="16" width="88" height="88" rx="8" stroke="currentColor" stroke-width="0.4" fill="none" opacity="0.4"/>
+  <!-- P stem -->
+  <line x1="36" y1="32" x2="36" y2="88" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+  <!-- P bowl -->
+  <path d="M36 32 Q64 32 64 52 Q64 70 44 70 L36 70" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Page corner fold -->
+  <path d="M80 32 L92 32 L92 44 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+  <line x1="80" y1="32" x2="92" y2="44" stroke="currentColor" stroke-width="0.8"/>
+  <!-- Baseline rule -->
+  <line x1="28" y1="88" x2="92" y2="88" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+  <!-- Crosshair -->
+  <g transform="translate(78, 70)" opacity="0.6">
+    <circle cx="0" cy="0" r="5" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <line x1="-8" y1="0" x2="-6" y2="0" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="6" y1="0" x2="8" y2="0" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="0" y1="-8" x2="0" y2="-6" stroke="currentColor" stroke-width="0.5"/>
+    <line x1="0" y1="6" x2="0" y2="8" stroke="currentColor" stroke-width="0.5"/>
+  </g>
+  <!-- Accent mark -->
+  <rect x="86" y="94" width="3" height="3" fill="none" stroke="#1A1A1A" stroke-width="0.8"/>
+</svg>

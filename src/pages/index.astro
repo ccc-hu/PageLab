@@ -1,0 +1,355 @@
+---
+/**
+ * 首页 · 瀑布流目录（pudding 风格时间归档）
+ * 参考：docs/03 页面画像与交互设计.md §1
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/components/ui/Card.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('articles');
+
+// 按日期倒序
+const sorted = entries
+  .filter((e) => !e.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// cover 路径转 URL
+const resolveCover = (cover: string, slug: string) => {
+  if (cover.startsWith('http') || cover.startsWith('/')) return cover;
+  return `/content/articles/${slug}/${cover.replace(/^\.\//, '')}`;
+};
+
+// URL 助手：/YYYY/MM/slug
+const buildHref = (date: Date, slug: string) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  return `/${y}/${m}/${slug}`;
+};
+
+const items = sorted.map((c) => ({
+  href: buildHref(c.data.date, c.slug),
+  title: c.data.title,
+  description: c.data.description,
+  cover: resolveCover(c.data.cover, c.slug),
+  date: c.data.date,
+  number: c.data.number,
+  category: c.data.category,
+  slug: c.slug,
+}));
+---
+
+<BaseLayout title="PageLab">
+  <!-- 首屏品牌区 -->
+  <section class="hero">
+    <div class="hero-logo">
+      <Logo size="large" centered />
+    </div>
+    <p class="hero-motto">
+      一个静态个人作品发布平台，展示想法、项目、生活研究与动效实验。
+    </p>
+
+    <!-- 装饰圆环（CSS 旋转，零 JS） -->
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle
+          cx="100"
+          cy="100"
+          r="90"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="0.5"
+          opacity="0.4"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="60"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="0.3"
+          opacity="0.3"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <!-- 工具栏：搜索 + 作品数 -->
+  <section class="toolbar" aria-label="内容工具栏">
+    <div class="toolbar-inner">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="搜索..."
+          aria-label="搜索内容"
+          autocomplete="off"
+        />
+      </div>
+      <span class="count text-subtle">{items.length} 篇</span>
+    </div>
+  </section>
+
+  <!-- 瀑布流 -->
+  <section class="masonry-section">
+    {items.length === 0 ? (
+      <p class="empty text-muted">这里还没有内容，<a href="/about">了解更多</a>。</p>
+    ) : (
+      <>
+        <div class="masonry" id="masonry">
+          {items.map((item) => (
+            <div class="masonry-item" data-category={item.category ?? ''} data-date={item.date.toISOString().slice(0, 10)}>
+              <Card
+                href={item.href}
+                title={item.title}
+                description={item.description}
+                cover={item.cover}
+                date={item.date}
+                number={item.number}
+                category={item.category}
+              />
+            </div>
+          ))}
+        </div>
+        <p class="empty-state text-muted hidden" id="empty-state">没有找到匹配的内容</p>
+      </>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(72px + var(--spacing-20)) var(--spacing-6) var(--spacing-16);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-logo {
+    width: clamp(280px, 60vw, 560px);
+    max-width: 100%;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .hero-motto {
+    font-size: var(--text-lg);
+    color: var(--color-fg-muted);
+    max-width: 540px;
+    line-height: 1.6;
+  }
+
+  .ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(200px, 50vw, 480px);
+    height: clamp(200px, 50vw, 480px);
+    color: var(--color-fg);
+    animation: rotate 60s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  @keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* 工具栏 */
+  .toolbar {
+    position: sticky;
+    top: 72px;
+    z-index: 10;
+    background-color: color-mix(in oklab, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .toolbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-3) var(--spacing-8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--color-fg-subtle);
+    pointer-events: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .search-input {
+    width: 100%;
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) 32px;
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-fg-subtle);
+  }
+
+  .search-input:focus {
+    border-color: var(--color-border);
+    background-color: var(--color-bg-elevated);
+  }
+
+  .search-wrap:focus-within .search-icon {
+    color: var(--color-fg-muted);
+  }
+
+  .count {
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-feature-settings: 'tnum';
+  }
+
+  /* 瀑布流：4 列（桌面） / 2 列（平板） / 1 列（手机） */
+  .masonry-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-12) var(--spacing-8);
+  }
+
+  .masonry {
+    column-count: 4;
+    column-gap: var(--spacing-6);
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-8);
+  }
+
+  .masonry-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .masonry-item.hidden {
+    display: none;
+  }
+
+  .empty {
+    text-align: center;
+    padding: var(--spacing-16) 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: var(--spacing-16) 0;
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 1024px) {
+    .masonry {
+      column-count: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .masonry {
+      column-count: 1;
+    }
+    .hero {
+      min-height: 50vh;
+    }
+    .toolbar-inner {
+      padding: var(--spacing-3) var(--spacing-4);
+    }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll<HTMLElement>('.masonry-item');
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const emptyState = document.getElementById('empty-state');
+
+  let searchQuery = '';
+
+  function applyFilter() {
+    let visibleCount = 0;
+    const query = searchQuery.trim().toLowerCase();
+
+    items.forEach((item) => {
+      const card = item.querySelector<HTMLElement>('.card');
+      if (!card) return;
+
+      const title = (card.dataset.title || '').toLowerCase();
+      const description = (card.dataset.description || '').toLowerCase();
+      const searchMatch = !query || title.includes(query) || description.includes(query);
+
+      const visible = searchMatch;
+      item.classList.toggle('hidden', !visible);
+      if (visible) visibleCount++;
+    });
+
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
+  if (searchInput) {
+    let debounceTimer: ReturnType<typeof setTimeout>;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        searchQuery = searchInput.value;
+        applyFilter();
+      }, 120);
+    });
+
+    // Ctrl/Cmd + K 聚焦搜索
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.blur();
+        if (searchInput.value) {
+          searchInput.value = '';
+          searchQuery = '';
+          applyFilter();
+        }
+      }
+    });
+  }
+</script>

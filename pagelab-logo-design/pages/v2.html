@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageLab Logo V2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <style id="theme-vars">
+:root{--pl-bg:#F8F7F2;--pl-fg:#1A1A1A;--pl-fg-muted:#6B6A65;--pl-fg-subtle:#A3A29D;--pl-card:#FFFFFF;--pl-card-fg:#1A1A1A;--pl-popover:#FFFFFF;--pl-popover-fg:#1A1A1A;--pl-primary:#1A1A1A;--pl-primary-fg:#F8F7F2;--pl-muted:#EDECE7;--pl-muted-fg:#6B6A65;--pl-border:#DDDBD4;--pl-border-subtle:#E8E7E2;--pl-input:#E8E7E2;--pl-ring:#1A1A1A;--pl-radius-sm:4px;--pl-radius-md:8px;--pl-radius-lg:16px;font-family:'Source Serif 4',Georgia,'Noto Serif SC',serif;color-scheme:light}
+@theme inline{--color-background:var(--pl-bg);--color-foreground:var(--pl-fg);--color-card:var(--pl-card);--color-card-foreground:var(--pl-card-fg);--color-popover:var(--pl-popover);--color-popover-foreground:var(--pl-popover-fg);--color-primary:var(--pl-primary);--color-primary-foreground:var(--pl-primary-fg);--color-muted:var(--pl-muted);--color-muted-foreground:var(--pl-muted-fg);--color-border:var(--pl-border);--color-input:var(--pl-input);--color-ring:var(--pl-ring);--radius-sm:var(--pl-radius-sm);--radius-md:var(--pl-radius-md);--radius-lg:var(--pl-radius-lg);--font-serif:'Source Serif 4',Georgia,'Noto Serif SC',serif;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+@theme inline{--color-card:var(--pl-card);--color-popover:var(--pl-popover);--color-primary:var(--pl-primary);--color-muted:var(--pl-muted);--color-border:var(--pl-border);--color-input:var(--pl-input);--color-ring:var(--pl-ring);--color-background:var(--pl-bg);--color-foreground:var(--pl-fg);--radius-sm:var(--pl-radius-sm);--radius-md:var(--pl-radius-md);--radius-lg:var(--pl-radius-lg)}
+@layer base{body{background:var(--pl-bg);color:var(--pl-fg)}td,th{break-words:word-break;word-break:break-all;word-break:auto-phrase}th{whitespace-nowrap}}
+    </style>
+    <style id="semantic-token-fallback">.bg-card{background-color:var(--pl-card)}.text-card{color:var(--pl-card)}.border-card{border-color:var(--pl-card)}.bg-popover{background-color:var(--pl-popover)}.text-popover{color:var(--pl-popover)}.bg-primary{background-color:var(--pl-primary)}.text-primary{color:var(--pl-primary)}.bg-muted{background-color:var(--pl-muted)}.text-muted{color:var(--pl-muted)}.border-muted{border-color:var(--pl-muted)}.bg-border{background-color:var(--pl-border)}.border-border{border-color:var(--pl-border)}.bg-input{background-color:var(--pl-input)}.bg-ring{background-color:var(--pl-ring)}.bg-background{background-color:var(--pl-bg)}.text-background{color:var(--pl-bg)}.bg-foreground{background-color:var(--pl-fg)}.text-foreground{color:var(--pl-fg)}.border-foreground{border-color:var(--pl-fg)}</style>
+    <style>.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}[data-icon]{display:inline-flex;align-items:center;justify-content:center;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background-color:currentColor;width:1em;height:1em}</style>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:16px;-webkit-font-smoothing:antialiased}
+    body{font-family:'Inter',-apple-system,sans-serif;line-height:1.6}
+    .font-serif{font-family:'Source Serif 4',Georgia,serif}
+    .label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--pl-fg-subtle);font-weight:500}
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <header class="border-b border-[var(--pl-border)] bg-[var(--pl-bg)]/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-8 py-4 flex items-center justify-between">
+      <span class="text-sm font-medium tracking-tight">PageLab Logo · V2</span>
+      <span class="label">Redesign 2026</span>
+    </div>
+  </header>
+
+  <!-- HERO: Main wordmark -->
+  <section>
+    <div class="max-w-5xl mx-auto px-8 py-28 flex flex-col items-center justify-center min-h-[65vh]">
+      <div class="label mb-12">Primary Wordmark</div>
+
+      <!-- V2 LOGO: Bold strokes with white sticker outline -->
+      <svg width="100%" viewBox="0 0 760 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="shadow" x="-8%" y="-8%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.07"/>
+          </filter>
+        </defs>
+
+        <g filter="url(#shadow)">
+          <!-- WHITE OUTLINE LAYER (drawn first = behind) -->
+          <g stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- P -->
+            <path d="M75 205 L75 58"/>
+            <path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/>
+            <!-- a -->
+            <path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/>
+            <path d="M210 135 L210 202"/>
+            <!-- g -->
+            <path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/>
+            <path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/>
+            <path d="M280 115 C288 100 300 95 300 108"/>
+            <!-- e -->
+            <path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/>
+            <path d="M312 142 L375 142"/>
+            <!-- gap between words -->
+            <!-- L -->
+            <path d="M455 55 L455 205 L560 205"/>
+            <!-- a -->
+            <path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/>
+            <path d="M617 135 L617 202"/>
+            <!-- b -->
+            <path d="M652 55 L652 205"/>
+            <path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/>
+          </g>
+
+          <!-- BLACK FILL LAYER (on top) -->
+          <g stroke="#1A1A1A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- P -->
+            <path d="M75 205 L75 58"/>
+            <path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/>
+            <!-- a -->
+            <path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/>
+            <path d="M210 135 L210 202"/>
+            <!-- g -->
+            <path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/>
+            <path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/>
+            <path d="M280 115 C288 100 300 95 300 108"/>
+            <!-- e -->
+            <path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/>
+            <path d="M312 142 L375 142"/>
+            <!-- L -->
+            <path d="M455 55 L455 205 L560 205"/>
+            <!-- a -->
+            <path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/>
+            <path d="M617 135 L617 202"/>
+            <!-- b -->
+            <path d="M652 55 L652 205"/>
+            <path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/>
+          </g>
+        </g>
+      </svg>
+
+      <p class="mt-12 text-[var(--pl-fg-muted)] text-base max-w-md text-center leading-relaxed font-serif italic">
+        Bold, rounded letterforms drawn with a single confident line.<br/>
+        The white sticker outline ties everything together.
+      </p>
+    </div>
+  </section>
+
+  <!-- Variants -->
+  <section class="border-t border-[var(--pl-border)]">
+    <div class="max-w-5xl mx-auto px-8 py-20">
+      <h2 class="font-serif text-2xl font-semibold tracking-tight mb-12">Variants</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Inverse -->
+        <div class="bg-[#1A1A1A] rounded-lg p-10 flex flex-col items-center justify-center min-h-[220px]">
+          <div class="label mb-6" style="color:rgba(248,247,242,0.35)">Inverse</div>
+          <svg width="320" viewBox="0 0 760 260" fill="none">
+            <g>
+              <g stroke="rgba(255,255,255,0.12)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M75 205 L75 58"/><path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/>
+                <path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/><path d="M210 135 L210 202"/>
+                <path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/><path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/><path d="M280 115 C288 100 300 95 300 108"/>
+                <path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/><path d="M312 142 L375 142"/>
+                <path d="M455 55 L455 205 L560 205"/>
+                <path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/><path d="M617 135 L617 202"/>
+                <path d="M652 55 L652 205"/><path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/>
+              </g>
+              <g stroke="#F8F7F2" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M75 205 L75 58"/><path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/>
+                <path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/><path d="M210 135 L210 202"/>
+                <path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/><path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/><path d="M280 115 C288 100 300 95 300 108"/>
+                <path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/><path d="M312 142 L375 142"/>
+                <path d="M455 55 L455 205 L560 205"/>
+                <path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/><path d="M617 135 L617 202"/>
+                <path d="M652 55 L652 205"/><path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Symbol -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg p-10 flex flex-col items-center justify-center min-h-[220px]">
+          <div class="label mb-6">Symbol</div>
+          <svg width="110" height="110" viewBox="0 0 200 200" fill="none">
+            <defs><filter id="sh2" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.08"/></filter></defs>
+            <g filter="url(#sh2)">
+              <g stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M50 155 L50 38"/>
+                <path d="M50 50 C90 40 118 62 114 95 C110 128 80 135 50 125"/>
+                <path d="M118 42 L152 42 L152 76 L120 76"/>
+              </g>
+              <g stroke="#1A1A1A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M50 155 L50 38"/>
+                <path d="M50 50 C90 40 118 62 114 95 C110 128 80 135 50 125"/>
+                <path d="M120 42 L150 42 L150 72 L122 72"/>
+              </g>
+            </g>
+          </svg>
+          <p class="mt-4 text-xs text-[var(--pl-fg-subtle)]">P + page corner</p>
+        </div>
+
+        <!-- Favicon -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg p-10 flex flex-col items-center justify-center min-h-[220px]">
+          <div class="label mb-6">Favicon</div>
+          <div class="flex items-end gap-5">
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-8 h-8 rounded-md overflow-hidden bg-[#1A1A1A] flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 50 50" fill="none">
+                  <path d="M12 42 L12 8" stroke="#F8F7F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 12 C26 8 38 16 36 28 C34 38 22 40 12 36" stroke="#F8F7F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-[10px] text-[var(--pl-fg-subtle)]">32</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-12 h-12 rounded-lg overflow-hidden bg-[#1A1A1A] flex items-center justify-center">
+                <svg width="34" height="34" viewBox="0 0 50 50" fill="none">
+                  <path d="M12 42 L12 8" stroke="#F8F7F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 12 C26 8 38 16 36 28 C34 38 22 40 12 36" stroke="#F8F7F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M30 12 L42 12 L42 24 L30 24" stroke="#F8F7F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </div>
+              <span class="text-[10px] text-[var(--pl-fg-subtle)]">48</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-16 h-16 rounded-xl overflow-hidden bg-[#1A1A1A] flex items-center justify-center" style="box-shadow:0 2px 10px rgba(0,0,0,0.12)">
+                <svg width="44" height="44" viewBox="0 0 50 50" fill="none">
+                  <path d="M12 44 L12 6" stroke="#F8F7F2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 10 C28 6 40 15 38 28 C36 40 22 42 12 37" stroke="#F8F7F2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M30 10 L44 10 L44 26 L30 26" stroke="#F8F7F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </div>
+              <span class="text-[10px] text-[var(--pl-fg-subtle)]">64</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header preview -->
+        <div class="bg-[var(--pl-bg)] border border-[var(--pl-border)] rounded-lg overflow-hidden">
+          <div class="bg-white border-b border-[var(--pl-border-subtle)] px-5 py-3 flex items-center justify-between">
+            <svg width="120" height="38" viewBox="0 0 760 260" fill="none">
+              <g><g stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M75 205 L75 58"/><path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/><path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/><path d="M210 135 L210 202"/><path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/><path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/><path d="M280 115 C288 100 300 95 300 108"/><path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/><path d="M312 142 L375 142"/><path d="M455 55 L455 205 L560 205"/><path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/><path d="M617 135 L617 202"/><path d="M652 55 L652 205"/><path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/></g><g stroke="#1A1A1A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M75 205 L75 58"/><path d="M75 72 C125 60 155 85 150 125 C145 160 110 168 75 158"/><path d="M178 105 C198 92 220 110 218 140 C215 170 185 175 170 158 C162 148 163 125 178 115"/><path d="M210 135 L210 202"/><path d="M240 105 C262 92 290 105 288 135 C285 165 255 172 238 158 C230 148 232 125 248 115"/><path d="M280 135 C280 155 295 162 305 180 C315 205 290 232 265 225 C240 217 238 190 258 172"/><path d="M280 115 C288 100 300 95 300 108"/><path d="M380 145 C380 110 350 95 325 105 C300 118 298 160 325 172 C355 182 378 165 378 140"/><path d="M312 142 L375 142"/><path d="M455 55 L455 205 L560 205"/><path d="M585 105 C605 92 627 110 625 140 C622 170 592 175 577 158 C569 148 570 125 585 115"/><path d="M617 135 L617 202"/><path d="M652 55 L652 205"/><path d="M652 75 C695 62 725 90 720 130 C715 165 680 175 652 160"/></g></g>
+            </svg>
+            <div class="flex gap-5 text-xs text-[var(--pl-fg-muted)]">
+              <span>Thoughts</span><span>Projects</span><span>About</span>
+            </div>
+          </div>
+          <div class="p-8 flex items-center justify-center min-h-[100px]">
+            <span class="text-[var(--pl-fg-subtle)] text-sm">header preview</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-[var(--pl-border)] py-8">
+    <div class="max-w-5xl mx-auto px-8 flex items-center justify-between">
+      <span class="text-xs text-[var(--pl-fg-subtle)]">PageLab Logo V2</span>
+      <span class="text-xs text-[var(--pl-fg-subtle)]">Bold stroke · sticker outline</span>
+    </div>
+  </footer>
+</body>
+</html>

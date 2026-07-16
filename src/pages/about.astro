@@ -1,0 +1,111 @@
+---
+/**
+ * About 页
+ * 自我介绍，写得像一封短信
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="关于 PageLab 和它的作者">
+  <article class="about">
+    <header class="about-header">
+      <p class="text-subtle about-eyebrow">About</p>
+      <h1 class="about-title font-serif">你好，我是 PageLab</h1>
+    </header>
+
+    <section class="about-body">
+      <p>
+        PageLab 是一个静态个人作品发布平台。我用它来展示想法、项目、生活研究、笔记，
+        和偶尔的动效实验。
+      </p>
+
+      <p>
+        灵感来自 <a href="https://pudding.cool" target="_blank" rel="noopener">The Pudding</a>——
+        一个用视觉讲故事的地方。每一篇都是独立作品，滚动本身就是叙事的一部分。
+      </p>
+
+      <p>
+        这个站本身也是开源的。零服务器，Markdown 即内容，
+        推 GitHub 即可上线。如果你也想搭一个，可以参考
+        <a href="https://github.com" target="_blank" rel="noopener">源码</a>。
+      </p>
+
+      <h2 class="font-serif">关于技术栈</h2>
+      <ul>
+        <li><strong>框架</strong>：Astro（内容驱动、零 JS 默认）</li>
+        <li><strong>样式</strong>：Tailwind v4 + 自定义 Design Token</li>
+        <li><strong>字体</strong>：Source Serif 4 + Inter</li>
+        <li><strong>部署</strong>：GitHub Pages + Actions</li>
+      </ul>
+
+      <h2 class="font-serif">联系我</h2>
+      <ul>
+        <li>GitHub：<a href="https://github.com" target="_blank" rel="noopener">@username</a></li>
+        <li>邮箱：hello@example.com</li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .about {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: calc(72px + var(--spacing-16)) var(--spacing-6) var(--spacing-16);
+  }
+
+  .about-header {
+    margin-bottom: var(--spacing-12);
+  }
+
+  .about-eyebrow {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-3);
+  }
+
+  .about-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .about-body {
+    font-size: var(--text-lg);
+    line-height: 1.75;
+  }
+
+  .about-body p {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .about-body h2 {
+    font-size: var(--text-2xl);
+    margin-top: var(--spacing-10);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .about-body ul {
+    padding-left: var(--spacing-6);
+    list-style: disc;
+    margin-bottom: var(--spacing-6);
+  }
+
+  .about-body li {
+    margin-bottom: var(--spacing-2);
+  }
+
+  .about-body a {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-fg-subtle);
+    text-underline-offset: 3px;
+  }
+
+  .about-body a:hover {
+    color: var(--color-accent-2);
+    text-decoration-color: var(--color-accent-2);
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+/**
+ * 底部 Footer
+ * 简洁，3 列：品牌 / 链接 / 版权
+ */
+import Logo from '@/components/ui/Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo-link" aria-label="PageLab 首页">
+        <Logo size="small" />
+      </a>
+      <p class="text-subtle">静态个人作品发布平台</p>
+    </div>
+
+    <nav class="footer-links">
+      <a href="/about">About</a>
+    </nav>
+  </div>
+
+  <div class="footer-bottom text-subtle">
+    <span>© {year} PageLab</span>
+    <span>Built with Astro</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--spacing-32);
+    border-top: 1px solid var(--color-border-subtle);
+    padding: var(--spacing-16) var(--spacing-6) var(--spacing-8);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .footer-logo-link {
+    display: inline-flex;
+    line-height: 1;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--spacing-6);
+  }
+
+  .footer-links a {
+    font-size: var(--text-sm);
+    color: var(--color-fg-muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--color-fg);
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: var(--spacing-12) auto 0;
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 640px) {
+    .footer-bottom {
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+  }
+</style>

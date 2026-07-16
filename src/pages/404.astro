@@ -1,0 +1,59 @@
+---
+/**
+ * 404 页
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404" description="找不到这个页面">
+  <section class="not-found">
+    <h1 class="font-serif nf-title">404</h1>
+    <p class="nf-text text-muted">这里没有内容。</p>
+    <p class="nf-sub text-subtle">你访问的页面不存在，或者已经被移除了。</p>
+    <a href="/" class="nf-link">← 回首页</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: calc(72px + 20vh) var(--spacing-6);
+    text-align: center;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nf-title {
+    font-size: clamp(6rem, 20vw, 12rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .nf-text {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .nf-sub {
+    font-size: var(--text-base);
+    margin-bottom: var(--spacing-8);
+  }
+
+  .nf-link {
+    font-size: var(--text-base);
+    color: var(--color-fg);
+    border-bottom: 1px solid var(--color-fg);
+    padding-bottom: 2px;
+  }
+
+  .nf-link:hover {
+    color: var(--color-accent-2);
+    border-bottom-color: var(--color-accent-2);
+  }
+</style>

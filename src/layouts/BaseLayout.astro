@@ -1,0 +1,97 @@
+---
+/**
+ * 基础布局：所有页面的外壳
+ * 包含 Head / Header / main / Footer / 视图过渡
+ */
+import { ViewTransitions } from 'astro:transitions';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  /** 不用 Header（用于 404 等） */
+  noHeader?: boolean;
+}
+
+const {
+  title,
+  description = 'PageLab — 静态个人作品发布平台。展示想法、项目、生活研究与动效实验。',
+  ogImage,
+  noHeader = false,
+} = Astro.props;
+
+const fullTitle = title === 'PageLab' ? title : `${title} · PageLab`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet" />
+
+    <!-- OG -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- 字体预加载（v0.2 决定：M1 依赖系统字体回退，不预加载） -->
+
+    <title>{fullTitle}</title>
+
+    <!-- 防闪烁：在页面渲染前应用主题 -->
+    <script is:inline>
+      (function() {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <ViewTransitions />
+  </head>
+  <body>
+    {!noHeader && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {!noHeader && <Footer />}
+
+    <script>
+      // 图片占位淡入：图片加载完后给 .loaded class，CSS 会做 opacity 0→1
+      // 避免回流重排（容器高度由 aspect-ratio 提前固定）
+      const init = () => {
+        const imgs = document.querySelectorAll<HTMLImageElement>('.card-cover-img, .article-cover-img');
+        imgs.forEach((img) => {
+          if (img.complete && img.naturalHeight > 0) {
+            img.classList.add('loaded');
+          } else {
+            img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+            img.addEventListener('error', () => img.classList.add('loaded'), { once: true });
+          }
+        });
+      };
+
+      // 首次加载
+      init();
+      // 视图过渡后重新初始化（Astro View Transitions）
+      document.addEventListener('astro:page-load', init);
+    </script>
+  </body>
+</html>

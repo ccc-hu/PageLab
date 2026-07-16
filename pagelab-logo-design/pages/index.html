@@ -1,0 +1,731 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageLab Logo — 标识设计</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+    <style id="theme-vars">
+/* PageLab Logo Design — color & typography tokens */
+:root {
+  --pl-bg: #F8F7F2;
+  --pl-fg: #1A1A1A;
+  --pl-fg-muted: #6B6A65;
+  --pl-fg-subtle: #A3A29D;
+  --pl-card: #FFFFFF;
+  --pl-card-fg: #1A1A1A;
+  --pl-popover: #FFFFFF;
+  --pl-popover-fg: #1A1A1A;
+  --pl-primary: #1A1A1A;
+  --pl-primary-fg: #F8F7F2;
+  --pl-muted: #EDECE7;
+  --pl-muted-fg: #6B6A65;
+  --pl-border: #DDDBD4;
+  --pl-border-subtle: #E8E7E2;
+  --pl-input: #E8E7E2;
+  --pl-ring: #1A1A1A;
+  --pl-radius-sm: 4px;
+  --pl-radius-md: 8px;
+  --pl-radius-lg: 16px;
+
+  font-family: 'Source Serif 4', 'Georgia', 'Noto Serif SC', serif;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--pl-bg);
+  --color-foreground: var(--pl-fg);
+  --color-card: var(--pl-card);
+  --color-card-foreground: var(--pl-card-fg);
+  --color-popover: var(--pl-popover);
+  --color-popover-foreground: var(--pl-popover-fg);
+  --color-primary: var(--pl-primary);
+  --color-primary-foreground: var(--pl-primary-fg);
+  --color-muted: var(--pl-muted);
+  --color-muted-foreground: var(--pl-muted-fg);
+  --color-border: var(--pl-border);
+  --color-input: var(--pl-input);
+  --color-ring: var(--pl-ring);
+  --radius-sm: var(--pl-radius-sm);
+  --radius-md: var(--pl-radius-md);
+  --radius-lg: var(--pl-radius-lg);
+  --font-serif: 'Source Serif 4', Georgia, 'Noto Serif SC', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-card: var(--pl-card);
+    --color-popover: var(--pl-popover);
+    --color-primary: var(--pl-primary);
+    --color-muted: var(--pl-muted);
+    --color-border: var(--pl-border);
+    --color-input: var(--pl-input);
+    --color-ring: var(--pl-ring);
+    --color-background: var(--pl-bg);
+    --color-foreground: var(--pl-fg);
+    --radius-sm: var(--pl-radius-sm);
+    --radius-md: var(--pl-radius-md);
+    --radius-lg: var(--pl-radius-lg);
+  }
+  @layer base {
+    body { background: var(--pl-bg); color: var(--pl-fg); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-card { background-color: var(--pl-card); }
+      .text-card { color: var(--pl-card); }
+      .border-card { border-color: var(--pl-card); }
+      .ring-card { --tw-ring-color: var(--pl-card); }
+      .bg-popover { background-color: var(--pl-popover); }
+      .text-popover { color: var(--pl-popover); }
+      .border-popover { border-color: var(--pl-popover); }
+      .ring-popover { --tw-ring-color: var(--pl-popover); }
+      .bg-primary { background-color: var(--pl-primary); }
+      .text-primary { color: var(--pl-primary); }
+      .border-primary { border-color: var(--pl-primary); }
+      .ring-primary { --tw-ring-color: var(--pl-primary); }
+      .bg-muted { background-color: var(--pl-muted); }
+      .text-muted { color: var(--pl-muted); }
+      .border-muted { border-color: var(--pl-muted); }
+      .ring-muted { --tw-ring-color: var(--pl-muted); }
+      .bg-border { background-color: var(--pl-border); }
+      .text-border { color: var(--pl-border); }
+      .border-border { border-color: var(--pl-border); }
+      .ring-border { --tw-ring-color: var(--pl-border); }
+      .bg-input { background-color: var(--pl-input); }
+      .text-input { color: var(--pl-input); }
+      .border-input { border-color: var(--pl-input); }
+      .ring-input { --tw-ring-color: var(--pl-input); }
+      .bg-ring { background-color: var(--pl-ring); }
+      .text-ring { color: var(--pl-ring); }
+      .border-ring { border-color: var(--pl-ring); }
+      .ring-ring { --tw-ring-color: var(--pl-ring); }
+      .bg-background { background-color: var(--pl-bg); }
+      .text-background { color: var(--pl-bg); }
+      .border-background { border-color: var(--pl-bg); }
+      .ring-background { --tw-ring-color: var(--pl-bg); }
+      .bg-foreground { background-color: var(--pl-fg); }
+      .text-foreground { color: var(--pl-fg); }
+      .border-foreground { border-color: var(--pl-fg); }
+      .ring-foreground { --tw-ring-color: var(--pl-fg); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Top bar -->
+  <header class="border-b border-[var(--pl-border)] bg-[var(--pl-bg)]/90 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="38" height="38" rx="5" stroke="#1A1A1A" stroke-width="0.8"/>
+          <path d="M12 12 L12 28" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="square"/>
+          <path d="M12 12 Q20 12 20 18 Q20 22 14 22" stroke="#1A1A1A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <line x1="10" y1="28" x2="30" y2="28" stroke="#1A1A1A" stroke-width="0.6"/>
+          <circle cx="26" cy="18" r="1.5" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+          <line x1="26" y1="14" x2="26" y2="22" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="22" y1="18" x2="30" y2="18" stroke="#1A1A1A" stroke-width="0.4"/>
+        </svg>
+        <span class="text-sm font-medium tracking-tight">PageLab Logo Design</span>
+      </div>
+      <div class="specimen-label">v1.0 · 2026.07</div>
+    </div>
+  </header>
+
+  <!-- ============ HERO: Primary Wordmark ============ -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-40"></div>
+    <div class="relative max-w-6xl mx-auto px-8 py-24 flex flex-col items-center justify-center min-h-[70vh]">
+
+      <div class="specimen-label mb-8">Primary Wordmark · 主标识</div>
+
+      <!-- MAIN LOGO SVG -->
+      <svg class="logo-draw w-full max-w-4xl" viewBox="0 0 800 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="--dash: 2000;">
+        <!-- Registration / crop marks -->
+        <g stroke="#1A1A1A" stroke-width="0.5" opacity="0.4">
+          <line x1="20" y1="20" x2="20" y2="40"/>
+          <line x1="20" y1="20" x2="40" y2="20"/>
+          <line x1="780" y1="20" x2="780" y2="40"/>
+          <line x1="780" y1="20" x2="760" y2="20"/>
+          <line x1="20" y1="200" x2="20" y2="180"/>
+          <line x1="20" y1="200" x2="40" y2="200"/>
+          <line x1="780" y1="200" x2="780" y2="180"/>
+          <line x1="780" y1="200" x2="760" y2="200"/>
+        </g>
+
+        <!-- Left margin line (page margin) -->
+        <line class="delay-1" x1="50" y1="45" x2="50" y2="145" stroke="#1A1A1A" stroke-width="0.4" stroke-linecap="round"/>
+        <!-- Margin ticks -->
+        <line class="delay-1" x1="46" y1="60" x2="54" y2="60" stroke="#1A1A1A" stroke-width="0.4"/>
+        <line class="delay-1" x1="46" y1="145" x2="54" y2="145" stroke="#1A1A1A" stroke-width="0.4"/>
+
+        <!-- ===== "P" — editorial serif, double-constructed ===== -->
+        <g>
+          <!-- P stem (vertical) -->
+          <path class="delay-2" d="M78 60 L78 150" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- P serif feet -->
+          <path class="delay-2" d="M72 150 Q75 153 78 150 Q81 153 84 150" stroke="#1A1A1A" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path class="delay-2" d="M72 60 Q75 57 78 60 Q81 57 84 60" stroke="#1A1A1A" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <!-- P bowl (curved) -->
+          <path class="delay-2" d="M78 60 Q115 60 115 85 Q115 108 90 108 L78 108" stroke="#1A1A1A" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- P bowl hairline (inner contour hint) -->
+          <path class="delay-3" d="M86 68 Q110 68 110 85 Q110 100 92 100" stroke="#1A1A1A" stroke-width="0.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </g>
+
+        <!-- ===== "a" — single-story, humanist ===== -->
+        <g transform="translate(120, 0)">
+          <!-- a body -->
+          <path class="delay-3" d="M30 108 Q15 108 15 92 Q15 72 38 72 Q52 72 52 90 L52 115 Q52 125 42 130" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- a bowl -->
+          <path class="delay-4" d="M38 108 Q25 108 25 94 Q25 80 40 80 Q50 80 50 92 Q50 108 38 108 Z" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- a stem up -->
+          <path class="delay-4" d="M52 90 Q52 72 38 72" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- ===== "g" — double-story with elegant descender ===== -->
+        <g transform="translate(180, 0)">
+          <!-- g upper bowl -->
+          <path class="delay-4" d="M30 108 Q12 108 12 88 Q12 68 35 68 Q52 68 52 88 Q52 108 35 108" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- g ear -->
+          <path class="delay-5" d="M48 72 Q58 68 60 78" stroke="#1A1A1A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- g link -->
+          <path class="delay-5" d="M30 108 Q28 118 35 125" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- g lower loop -->
+          <path class="delay-5" d="M35 125 Q50 130 50 142 Q50 158 32 158 Q18 158 18 142 Q18 130 35 125" stroke="#1A1A1A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <!-- g crossbar -->
+          <path class="delay-6" d="M18 142 L50 142" stroke="#1A1A1A" stroke-width="0.6" opacity="0.4"/>
+          <!-- g inner upper -->
+          <path class="delay-5" d="M35 100 Q22 100 22 88 Q22 76 35 76 Q46 76 46 88 Q46 100 35 100 Z" stroke="#1A1A1A" stroke-width="0.4" fill="none" opacity="0.4"/>
+        </g>
+
+        <!-- ===== "e" — with linear terminal ===== -->
+        <g transform="translate(252, 0)">
+          <!-- e main stroke -->
+          <path class="delay-6" d="M48 92 Q48 70 28 70 Q8 70 8 92 Q8 114 30 114 Q42 114 48 106" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- e crossbar -->
+          <line class="delay-6" x1="10" y1="95" x2="46" y2="95" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- e terminal hairline extending right -->
+          <line class="delay-7" x1="48" y1="95" x2="62" y2="95" stroke="#1A1A1A" stroke-width="0.4" stroke-linecap="round" opacity="0.5"/>
+          <!-- e eye -->
+          <path class="delay-6" d="M28 78 Q16 78 16 92 Q16 100 24 100" stroke="#1A1A1A" stroke-width="0.4" fill="none" opacity="0.3"/>
+        </g>
+
+        <!-- ===== Divider: thin vertical tick between words ===== -->
+        <line class="delay-7" x1="338" y1="72" x2="338" y2="108" stroke="#1A1A1A" stroke-width="0.6" opacity="0.5"/>
+        <circle class="delay-7" cx="338" cy="90" r="1.2" fill="#1A1A1A" opacity="0.5"/>
+
+        <!-- ===== BASELINE RULE: runs through entire word, L's arm becomes this ===== -->
+        <!-- Baseline from P to before L -->
+        <line class="delay-7" x1="72" y1="150" x2="355" y2="150" stroke="#1A1A1A" stroke-width="0.7" stroke-linecap="round"/>
+        <!-- Baseline continues as L's arm, then extends past b -->
+        <line class="delay-8" x1="378" y1="150" x2="720" y2="150" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Baseline extension arrow tick -->
+        <polyline class="delay-8" points="714,145 720,150 714,155" stroke="#1A1A1A" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- ===== "L" — geometric, vertical stem merges with baseline ===== -->
+        <g>
+          <!-- L vertical stem (starts higher for geometric feel) -->
+          <line class="delay-7" x1="380" y1="58" x2="380" y2="150" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="square"/>
+          <!-- L top serif/bar (short cap) -->
+          <line class="delay-7" x1="374" y1="58" x2="396" y2="58" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="square"/>
+          <!-- L corner notch (geometric detail) -->
+          <path class="delay-7" d="M380 146 L384 150" stroke="#1A1A1A" stroke-width="0.6" opacity="0.4"/>
+        </g>
+
+        <!-- ===== "a" (second) — geometric version for Lab ===== -->
+        <g transform="translate(418, 0)">
+          <!-- Geometric single-story a -->
+          <path class="delay-7" d="M30 108 L30 72" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>
+          <rect class="delay-7 logo-fill" x="18" y="80" width="28" height="28" rx="14" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+          <!-- a open top -->
+          <path class="delay-7" d="M30 72 Q44 72 46 82" stroke="#1A1A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- a geometric cut -->
+          <line class="delay-8" x1="30" y1="80" x2="30" y2="108" stroke="#1A1A1A" stroke-width="0.4" opacity="0.3"/>
+        </g>
+
+        <!-- ===== "b" — geometric circular bowl ===== -->
+        <g transform="translate(472, 0)">
+          <!-- b stem -->
+          <line class="delay-8" x1="12" y1="58" x2="12" y2="150" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="square"/>
+          <!-- b top bar -->
+          <line class="delay-8" x1="6" y1="58" x2="28" y2="58" stroke="#1A1A1A" stroke-width="1.2" stroke-linecap="square"/>
+          <!-- b bowl (perfect circle geometric) -->
+          <circle class="delay-8" cx="30" cy="94" r="20" stroke="#1A1A1A" stroke-width="1.5" fill="none"/>
+          <!-- b inner circle -->
+          <circle class="delay-8" cx="30" cy="94" r="12" stroke="#1A1A1A" stroke-width="0.4" fill="none" opacity="0.35"/>
+          <!-- b center crosshair -->
+          <g class="delay-8" opacity="0.5">
+            <line x1="26" y1="94" x2="34" y2="94" stroke="#1A1A1A" stroke-width="0.5"/>
+            <line x1="30" y1="90" x2="30" y2="98" stroke="#1A1A1A" stroke-width="0.5"/>
+          </g>
+        </g>
+
+        <!-- ===== Crosshair fiduciary above "Lab" ===== -->
+        <g class="delay-8" transform="translate(460, 42)" opacity="0.6">
+          <circle cx="0" cy="0" r="6" stroke="#1A1A1A" stroke-width="0.5" fill="none"/>
+          <circle cx="0" cy="0" r="1.5" fill="#1A1A1A"/>
+          <line x1="-10" y1="0" x2="-7" y2="0" stroke="#1A1A1A" stroke-width="0.5"/>
+          <line x1="7" y1="0" x2="10" y2="0" stroke="#1A1A1A" stroke-width="0.5"/>
+          <line x1="0" y1="-10" x2="0" y2="-7" stroke="#1A1A1A" stroke-width="0.5"/>
+          <line x1="0" y1="7" x2="0" y2="10" stroke="#1A1A1A" stroke-width="0.5"/>
+        </g>
+
+        <!-- Second crosshair near b -->
+        <g class="delay-8" transform="translate(530, 48)" opacity="0.35">
+          <circle cx="0" cy="0" r="4" stroke="#1A1A1A" stroke-width="0.4" fill="none"/>
+          <line x1="-6" y1="0" x2="-4" y2="0" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="4" y1="0" x2="6" y2="0" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="0" y1="-6" x2="0" y2="-4" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="0" y1="4" x2="0" y2="6" stroke="#1A1A1A" stroke-width="0.4"/>
+        </g>
+
+        <!-- Thin horizontal rule above word (editorial header rule) -->
+        <line class="delay-3" x1="50" y1="48" x2="720" y2="48" stroke="#1A1A1A" stroke-width="0.3" opacity="0.25"/>
+
+        <!-- Accent registration mark in red -->
+        <g class="delay-8" transform="translate(740, 168)">
+          <rect x="0" y="0" width="4" height="4" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
+          <line x1="6" y1="2" x2="14" y2="2" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="2" y1="6" x2="2" y2="14" stroke="#1A1A1A" stroke-width="0.4"/>
+        </g>
+
+        <!-- Subtle measurement marks below baseline -->
+        <g class="delay-8" opacity="0.3">
+          <!-- Page span measurement -->
+          <line x1="78" y1="158" x2="78" y2="164" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="320" y1="158" x2="320" y2="164" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="78" y1="162" x2="320" y2="162" stroke="#1A1A1A" stroke-width="0.4"/>
+          <!-- Lab span measurement -->
+          <line x1="380" y1="158" x2="380" y2="168" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="522" y1="158" x2="522" y2="168" stroke="#1A1A1A" stroke-width="0.4"/>
+          <line x1="380" y1="166" x2="522" y2="166" stroke="#1A1A1A" stroke-width="0.4"/>
+        </g>
+
+      </svg>
+
+      <p class="mt-10 text-[var(--pl-fg-muted)] text-base max-w-md text-center leading-relaxed font-serif italic">
+        "Page" 承载叙事与排版的温度，"Lab" 以几何与尺度标注实验精神。<br/>
+        细线、准星与标尺共同构成一条基线：每一篇作品，都从这里开始度量。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION: Logo Variants ============ -->
+  <section class="border-t border-[var(--pl-border)]">
+    <div class="max-w-6xl mx-auto px-8 py-20">
+      <div class="flex items-baseline gap-4 mb-12">
+        <h2 class="font-serif text-2xl font-semibold tracking-tight">Logo Variants</h2>
+        <span class="specimen-label">标识变体</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Variant 1: Symbol / Mark -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg p-10 flex flex-col items-center">
+          <div class="specimen-label mb-6">01 · Symbol Mark / 图形标</div>
+
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer frame (rounded square like existing favicon but with line treatment) -->
+            <rect x="8" y="8" width="104" height="104" rx="12" stroke="#1A1A1A" stroke-width="1.2" fill="none"/>
+            <!-- Inner thin frame -->
+            <rect x="16" y="16" width="88" height="88" rx="8" stroke="#1A1A1A" stroke-width="0.4" fill="none" opacity="0.4"/>
+            <!-- P stem -->
+            <line x1="36" y1="32" x2="36" y2="88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="square"/>
+            <!-- P bowl -->
+            <path d="M36 32 Q64 32 64 52 Q64 70 44 70 L36 70" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Page corner fold -->
+            <path d="M80 32 L92 32 L92 44 Z" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+            <line x1="80" y1="32" x2="92" y2="44" stroke="#1A1A1A" stroke-width="0.8"/>
+            <!-- Baseline rule -->
+            <line x1="28" y1="88" x2="92" y2="88" stroke="#1A1A1A" stroke-width="0.8" stroke-linecap="round"/>
+            <!-- Crosshair -->
+            <g transform="translate(78, 70)" opacity="0.6">
+              <circle cx="0" cy="0" r="5" stroke="#1A1A1A" stroke-width="0.5" fill="none"/>
+              <line x1="-8" y1="0" x2="-6" y2="0" stroke="#1A1A1A" stroke-width="0.5"/>
+              <line x1="6" y1="0" x2="8" y2="0" stroke="#1A1A1A" stroke-width="0.5"/>
+              <line x1="0" y1="-8" x2="0" y2="-6" stroke="#1A1A1A" stroke-width="0.5"/>
+              <line x1="0" y1="6" x2="0" y2="8" stroke="#1A1A1A" stroke-width="0.5"/>
+            </g>
+            <!-- Accent mark -->
+            <rect x="86" y="94" width="3" height="3" fill="none" stroke="#1A1A1A" stroke-width="0.8"/>
+          </svg>
+
+          <p class="mt-6 text-sm text-[var(--pl-fg-muted)] text-center max-w-xs">
+            用于 favicon、社交头像、应用图标。<br/>融合 P 字母、页角折叠、准星标记三个核心视觉。
+          </p>
+        </div>
+
+        <!-- Variant 2: Stacked / Vertical -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg p-10 flex flex-col items-center">
+          <div class="specimen-label mb-6">02 · Stacked Mark / 竖排标识</div>
+
+          <svg width="180" height="200" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top rule -->
+            <line x1="20" y1="20" x2="160" y2="20" stroke="#1A1A1A" stroke-width="0.5"/>
+            <!-- Crop marks -->
+            <g stroke="#1A1A1A" stroke-width="0.4" opacity="0.4">
+              <line x1="20" y1="14" x2="20" y2="20"/><line x1="14" y1="20" x2="20" y2="20"/>
+              <line x1="160" y1="14" x2="160" y2="20"/><line x1="166" y1="20" x2="160" y2="20"/>
+            </g>
+            <!-- PAGE (stacked top) -->
+            <text x="90" y="72" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="42" font-weight="500" fill="#1A1A1A" letter-spacing="0.05em">Page</text>
+            <!-- Divider rule -->
+            <line x1="50" y1="88" x2="130" y2="88" stroke="#1A1A1A" stroke-width="0.8"/>
+            <!-- Crosshair on divider -->
+            <circle cx="90" cy="88" r="2" fill="none" stroke="#1A1A1A" stroke-width="0.6"/>
+            <!-- LAB (geometric) -->
+            <text x="90" y="140" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="56" font-weight="600" fill="#1A1A1A" letter-spacing="0.18em">Lab</text>
+            <!-- Measurement ticks -->
+            <g stroke="#1A1A1A" stroke-width="0.4" opacity="0.3">
+              <line x1="50" y1="150" x2="50" y2="156"/>
+              <line x1="130" y1="150" x2="130" y2="156"/>
+              <line x1="50" y1="154" x2="130" y2="154"/>
+            </g>
+            <!-- Bottom rule -->
+            <line x1="20" y1="180" x2="160" y2="180" stroke="#1A1A1A" stroke-width="0.5"/>
+            <!-- Accent -->
+            <rect x="154" y="184" width="3" height="3" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
+          </svg>
+
+          <p class="mt-6 text-sm text-[var(--pl-fg-muted)] text-center max-w-xs">
+            竖排版本，用于窄幅空间、海报、书脊等场景。上下双细线夹合，呈现标本/档案感。
+          </p>
+        </div>
+
+        <!-- Variant 3: Monochrome / Line Only -->
+        <div class="bg-[#1A1A1A] rounded-lg p-10 flex flex-col items-center">
+          <div class="specimen-label mb-6" style="color: rgba(248,247,242,0.4);">03 · Inverse / 反白稿</div>
+
+          <svg width="320" height="80" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="60" x2="320" y2="60" stroke="#F8F7F2" stroke-width="0.8"/>
+            <!-- P -->
+            <line x1="28" y1="16" x2="28" y2="60" stroke="#F8F7F2" stroke-width="1.8" stroke-linecap="square"/>
+            <path d="M28 16 Q58 16 58 34 Q58 50 40 50 L28 50" stroke="#F8F7F2" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <!-- a -->
+            <path d="M84 50 Q72 50 72 38 Q72 26 88 26 Q100 26 100 38 L100 54" stroke="#F8F7F2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M88 50 Q78 50 78 40 Q78 32 88 32 Q98 32 98 42 Q98 50 88 50 Z" stroke="#F8F7F2" stroke-width="1.4" fill="none"/>
+            <!-- g -->
+            <path d="M128 50 Q114 50 114 34 Q114 20 132 20 Q146 20 146 34 Q146 48 134 50 Q144 54 144 62 Q144 74 128 74 Q116 74 116 64" stroke="#F8F7F2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <!-- e -->
+            <path d="M180 40 Q180 24 166 24 Q152 24 152 40 Q152 56 168 56 Q178 56 182 50" stroke="#F8F7F2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <line x1="154" y1="42" x2="180" y2="42" stroke="#F8F7F2" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Divider -->
+            <line x1="200" y1="24" x2="200" y2="52" stroke="#F8F7F2" stroke-width="0.5" opacity="0.6"/>
+            <!-- L -->
+            <line x1="218" y1="16" x2="218" y2="60" stroke="#F8F7F2" stroke-width="1.8" stroke-linecap="square"/>
+            <!-- a (geometric) -->
+            <circle cx="250" cy="42" r="12" stroke="#F8F7F2" stroke-width="1.4" fill="none"/>
+            <line x1="250" y1="30" x2="250" y2="60" stroke="#F8F7F2" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- b -->
+            <line x1="276" y1="16" x2="276" y2="60" stroke="#F8F7F2" stroke-width="1.8" stroke-linecap="square"/>
+            <circle cx="292" cy="42" r="12" stroke="#F8F7F2" stroke-width="1.4" fill="none"/>
+            <!-- Crosshair -->
+            <g transform="translate(292, 30)" opacity="0.5">
+              <circle cx="0" cy="0" r="3" stroke="#F8F7F2" stroke-width="0.4" fill="none"/>
+              <line x1="-5" y1="0" x2="-3.5" y2="0" stroke="#F8F7F2" stroke-width="0.4"/>
+              <line x1="3.5" y1="0" x2="5" y2="0" stroke="#F8F7F2" stroke-width="0.4"/>
+            </g>
+          </svg>
+
+          <p class="mt-6 text-sm text-center max-w-xs" style="color: rgba(248,247,242,0.5);">
+            反白线条稿，用于深色背景、深色模式 Header、印刷场景。仅用线重变化区分层次。
+          </p>
+        </div>
+
+        <!-- Variant 4: Minimal / Text-only -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg p-10 flex flex-col items-center">
+          <div class="specimen-label mb-6">04 · Wordmark Only / 纯文字稿</div>
+
+          <svg width="340" height="70" viewBox="0 0 340 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Horizontal rules -->
+            <line x1="0" y1="12" x2="340" y2="12" stroke="#1A1A1A" stroke-width="0.3" opacity="0.3"/>
+            <line x1="0" y1="58" x2="340" y2="58" stroke="#1A1A1A" stroke-width="0.6"/>
+            <!-- Text -->
+            <text x="170" y="44" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="38" font-weight="500" fill="#1A1A1A" letter-spacing="-0.01em">Page<tspan font-weight="600" letter-spacing="0.08em">Lab</tspan></text>
+            <!-- Accent dot on baseline after b -->
+            <circle cx="300" cy="58" r="1.5" fill="#1A1A1A"/>
+          </svg>
+
+          <p class="mt-6 text-sm text-[var(--pl-fg-muted)] text-center max-w-xs">
+            最简应用稿，仅保留字重对比与上下基线。适合正文内署名、页脚、小尺寸场景。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION: Design Rationale ============ -->
+  <section class="border-t border-[var(--pl-border)] bg-white/50">
+    <div class="max-w-6xl mx-auto px-8 py-20">
+      <div class="flex items-baseline gap-4 mb-12">
+        <h2 class="font-serif text-2xl font-semibold tracking-tight">Design Rationale</h2>
+        <span class="specimen-label">设计说明</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div>
+          <div class="specimen-label mb-3">编辑感 vs 实验感</div>
+          <p class="text-sm text-[var(--pl-fg-muted)] leading-relaxed annotate pl-4">
+            "Page" 采用人文主义衬线造型，笔画有粗细过渡与墨水舒展感，呼应 pudding.cool 式视觉叙事传统；"Lab" 切换为几何构造，圆形字碗与准星标记传递精确与实验。两者由同一条基线串联，形成温度与尺度的张力。
+          </p>
+        </div>
+        <div>
+          <div class="specimen-label mb-3">线条语言</div>
+          <p class="text-sm text-[var(--pl-fg-muted)] leading-relaxed annotate pl-4">
+            所有装饰线条均来自出版制图传统：角线（crop marks）用于印刷定位、基线标尺（baseline rule）用于排版度量、十字准星（fiduciary crosshair）用于工程标注。这些"工具线"与文字共同构成标识，而非外部装饰。
+          </p>
+        </div>
+        <div>
+          <div class="specimen-label mb-3">色彩与应用</div>
+          <p class="text-sm text-[var(--pl-fg-muted)] leading-relaxed annotate pl-4">
+            主色使用网站现有暖白 <code class="text-xs font-mono">#F8F7F2</code> / 近黑 <code class="text-xs font-mono">#1A1A1A</code>，以单色印刷校色标记（registration mark）收笔，不引入额外品牌色以保持克制。
+          </p>
+        </div>
+      </div>
+
+      <!-- Construction annotations -->
+      <div class="mt-16 bg-white border border-[var(--pl-border)] rounded-lg p-8">
+        <div class="specimen-label mb-6">Construction · 构造解析</div>
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+          <svg width="280" height="100" viewBox="0 0 280 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <!-- Base line -->
+            <line x1="20" y1="70" x2="260" y2="70" stroke="#1A1A1A" stroke-width="1"/>
+            <!-- Cap line -->
+            <line x1="20" y1="25" x2="260" y2="25" stroke="#1A1A1A" stroke-width="0.3" stroke-dasharray="4,3" opacity="0.5"/>
+            <!-- Mean line -->
+            <line x1="20" y1="48" x2="260" y2="48" stroke="#1A1A1A" stroke-width="0.3" stroke-dasharray="2,3" opacity="0.3"/>
+            <!-- Labels -->
+            <text x="10" y="28" font-size="8" fill="#6B6A65" font-family="monospace">cap</text>
+            <text x="6" y="51" font-size="8" fill="#6B6A65" font-family="monospace">x</text>
+            <text x="4" y="73" font-size="8" fill="#6B6A65" font-family="monospace">base</text>
+            <!-- P stem -->
+            <line x1="40" y1="25" x2="40" y2="70" stroke="#1A1A1A" stroke-width="1.2"/>
+            <!-- b bowl circle -->
+            <circle cx="210" cy="50" r="18" stroke="#1A1A1A" stroke-width="0.8" fill="none" stroke-dasharray="3,2"/>
+            <!-- L corner right angle -->
+            <path d="M160 25 L160 70 L260 70" stroke="#1A1A1A" stroke-width="1.2" fill="none"/>
+            <path d="M160 66 L164 66 L164 70" stroke="#1A1A1A" stroke-width="0.8" fill="none"/>
+            <!-- Labels for key elements -->
+            <text x="44" y="22" font-size="7" fill="#1A1A1A" font-family="monospace">stem</text>
+            <text x="195" y="32" font-size="7" fill="#1A1A1A" font-family="monospace">bowl r=18</text>
+            <text x="148" y="82" font-size="7" fill="#1A1A1A" font-family="monospace">90° joint</text>
+            <text x="130" y="82" font-size="7" fill="#6B6A65" font-family="monospace">baseline rule →</text>
+          </svg>
+
+          <div class="space-y-3 text-sm text-[var(--pl-fg-muted)] leading-relaxed">
+            <p><strong class="text-[var(--pl-fg)] font-medium">x-height 与大写线：</strong>所有字母共享同一基线与大写高度，保证排印严谨性。小写 x 高度为视觉阅读核心。</p>
+            <p><strong class="text-[var(--pl-fg)] font-medium">几何构造：</strong>"Lab" 中的 b 采用正圆字碗（r=18），与 L 的直角构成纯粹几何关系；"Page" 则使用书法曲线，两者对比产生"叙事 vs 实验"的对话。</p>
+            <p><strong class="text-[var(--pl-fg)] font-medium">线条粗细层级：</strong>主笔画 1.5-1.8pt、基线 1.2pt、装饰线 0.4-0.6pt、辅助线 0.3pt，形成四级灰度层次，确保缩放时仍保持节奏感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION: Usage Specimens ============ -->
+  <section class="border-t border-[var(--pl-border)]">
+    <div class="max-w-6xl mx-auto px-8 py-20">
+      <div class="flex items-baseline gap-4 mb-12">
+        <h2 class="font-serif text-2xl font-semibold tracking-tight">In Context</h2>
+        <span class="specimen-label">应用场景</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Browser header mockup -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg overflow-hidden">
+          <div class="bg-[var(--pl-muted)] px-4 py-3 flex items-center gap-2 border-b border-[var(--pl-border-subtle)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#E57373]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FFD54F]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#81C784]"></span>
+          </div>
+          <div class="p-8 flex items-center justify-center bg-[var(--pl-bg)] min-h-[160px]">
+            <svg width="140" height="40" viewBox="0 0 140 40" fill="none">
+              <line x1="0" y1="32" x2="140" y2="32" stroke="#1A1A1A" stroke-width="0.7"/>
+              <text x="0" y="26" font-family="'Source Serif 4', Georgia, serif" font-size="20" font-weight="500" fill="#1A1A1A" letter-spacing="-0.02em">Page<tspan font-weight="600" letter-spacing="0.06em">Lab</tspan></text>
+              <circle cx="125" cy="32" r="1" fill="#1A1A1A"/>
+            </svg>
+          </div>
+          <div class="px-4 py-3 border-t border-[var(--pl-border-subtle)] specimen-label">Header / 网站导航栏</div>
+        </div>
+
+        <!-- Favicon mockup -->
+        <div class="bg-white border border-[var(--pl-border)] rounded-lg overflow-hidden">
+          <div class="p-8 flex items-center justify-center min-h-[200px] bg-[var(--pl-bg)]">
+            <div class="flex flex-col items-center gap-6">
+              <div class="flex items-end gap-4">
+                <div class="flex flex-col items-center gap-2">
+                  <svg width="32" height="32" viewBox="0 0 120 120" fill="none">
+                    <rect x="8" y="8" width="104" height="104" rx="16" fill="#1A1A1A"/>
+                    <line x1="36" y1="32" x2="36" y2="88" stroke="#F8F7F2" stroke-width="8" stroke-linecap="square"/>
+                    <path d="M36 32 Q64 32 64 52 Q64 70 44 70 L36 70" stroke="#F8F7F2" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="28" y1="88" x2="92" y2="88" stroke="#F8F7F2" stroke-width="2"/>
+                  </svg>
+                  <span class="specimen-label">32px</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                  <svg width="48" height="48" viewBox="0 0 120 120" fill="none">
+                    <rect x="8" y="8" width="104" height="104" rx="16" fill="#1A1A1A"/>
+                    <line x1="36" y1="32" x2="36" y2="88" stroke="#F8F7F2" stroke-width="7" stroke-linecap="square"/>
+                    <path d="M36 32 Q64 32 64 52 Q64 70 44 70 L36 70" stroke="#F8F7F2" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M80 32 L92 32 L92 44 Z" fill="none" stroke="#F8F7F2" stroke-width="2"/>
+                    <line x1="80" y1="32" x2="92" y2="44" stroke="#F8F7F2" stroke-width="1.5"/>
+                    <line x1="28" y1="88" x2="92" y2="88" stroke="#F8F7F2" stroke-width="2"/>
+                  </svg>
+                  <span class="specimen-label">48px</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                  <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+                    <rect x="8" y="8" width="104" height="104" rx="16" fill="#1A1A1A"/>
+                    <rect x="16" y="16" width="88" height="88" rx="11" stroke="#F8F7F2" stroke-width="1.5" fill="none" opacity="0.3"/>
+                    <line x1="36" y1="32" x2="36" y2="88" stroke="#F8F7F2" stroke-width="6" stroke-linecap="square"/>
+                    <path d="M36 32 Q64 32 64 52 Q64 70 44 70 L36 70" stroke="#F8F7F2" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M80 32 L92 32 L92 44 Z" fill="none" stroke="#F8F7F2" stroke-width="2"/>
+                    <line x1="80" y1="32" x2="92" y2="44" stroke="#F8F7F2" stroke-width="1.5"/>
+                    <line x1="28" y1="88" x2="92" y2="88" stroke="#F8F7F2" stroke-width="2"/>
+                    <g transform="translate(78, 70)" opacity="0.5">
+                      <circle cx="0" cy="0" r="5" stroke="#F8F7F2" stroke-width="1" fill="none"/>
+                      <line x1="-8" y1="0" x2="-6" y2="0" stroke="#F8F7F2" stroke-width="0.8"/>
+                      <line x1="6" y1="0" x2="8" y2="0" stroke="#F8F7F2" stroke-width="0.8"/>
+                    </g>
+                  </svg>
+                  <span class="specimen-label">64px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-3 border-t border-[var(--pl-border-subtle)] specimen-label">Favicon / 图标尺寸梯度</div>
+        </div>
+
+        <!-- Wordmark on photo mockup -->
+        <div class="bg-[#1A1A1A] rounded-lg overflow-hidden relative">
+          <div class="absolute inset-0 opacity-20" style="background: radial-gradient(ellipse at 30% 50%, #3a3a38 0%, #1A1A1A 70%);"></div>
+          <div class="relative p-8 flex items-center justify-center min-h-[200px]">
+            <svg width="200" height="50" viewBox="0 0 200 50" fill="none">
+              <line x1="0" y1="40" x2="200" y2="40" stroke="#F8F7F2" stroke-width="0.8"/>
+              <text x="0" y="32" font-family="'Source Serif 4', Georgia, serif" font-size="26" font-weight="500" fill="#F8F7F2" letter-spacing="-0.02em">Page<tspan font-weight="600" letter-spacing="0.08em">Lab</tspan></text>
+              <circle cx="180" cy="40" r="1.2" fill="#1A1A1A"/>
+              <line x1="0" y1="6" x2="200" y2="6" stroke="#F8F7F2" stroke-width="0.3" opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="relative px-4 py-3 border-t border-white/10 specimen-label" style="color: rgba(248,247,242,0.4);">Dark Mode / 深色模式</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--pl-border)] py-8">
+    <div class="max-w-6xl mx-auto px-8 flex items-center justify-between">
+      <span class="text-xs text-[var(--pl-fg-subtle)]">PageLab Logo System v1.0</span>
+      <span class="text-xs text-[var(--pl-fg-subtle)]">Designed for static personal publishing · 2026</span>
+    </div>
+  </footer>
+
+
+    <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      background: var(--pl-bg);
+      color: var(--pl-fg);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+
+    /* Logo animation */
+    @keyframes drawLine {
+      from { stroke-dashoffset: var(--dash, 1000); }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .logo-draw path,
+    .logo-draw line,
+    .logo-draw circle,
+    .logo-draw polyline,
+    .logo-draw rect {
+      stroke-dasharray: var(--dash, 1000);
+      stroke-dashoffset: var(--dash, 1000);
+      animation: drawLine 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .logo-draw .logo-fill {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards 1.2s;
+    }
+    .logo-draw .delay-1 { animation-delay: 0.1s; }
+    .logo-draw .delay-2 { animation-delay: 0.2s; }
+    .logo-draw .delay-3 { animation-delay: 0.3s; }
+    .logo-draw .delay-4 { animation-delay: 0.4s; }
+    .logo-draw .delay-5 { animation-delay: 0.5s; }
+    .logo-draw .delay-6 { animation-delay: 0.6s; }
+    .logo-draw .delay-7 { animation-delay: 0.7s; }
+    .logo-draw .delay-8 { animation-delay: 0.8s; }
+
+    /* Grid background */
+    .grid-bg {
+      background-image:
+        linear-gradient(var(--pl-border-subtle) 1px, transparent 1px),
+        linear-gradient(90deg, var(--pl-border-subtle) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Specimen label */
+    .specimen-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pl-fg-subtle);
+      font-weight: 500;
+    }
+
+    .divider-dot::after {
+      content: '·';
+      margin: 0 8px;
+      color: var(--pl-fg-subtle);
+    }
+
+    /* Annotation line */
+    .annotate {
+      position: relative;
+    }
+    .annotate::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      width: 8px;
+      height: 1px;
+      background: var(--pl-fg);
+    }
+  </style>
+</body>
+</html>

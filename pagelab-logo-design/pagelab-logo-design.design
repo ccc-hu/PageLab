@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "page-v3",
+      "title": "PageLab Logo V3 · Sticker Bold",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784233000000,
+      "canvasData": {
+        "x": 192,
+        "y": 12,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/v3.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-v3-wordmark",
+      "title": "PageLab V3 主标识",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1784233000001,
+      "canvasData": {
+        "x": 0,
+        "y": 954
+      },
+      "devMetadata": {
+        "imageSrc": "assets/pagelab-wordmark-v3.svg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "desktop",
+    "projectName": "PageLab Logo Design",
+    "visualEditorEnabled": true
+  }
+}

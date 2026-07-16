@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #1A1A1A; }
+    .fg { fill: none; stroke: #F8F7F2; stroke-linecap: square; }
+    .fg2 { stroke: #F8F7F2; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #F0EFEA; }
+      .fg { stroke: #0E0E0C; }
+      .fg2 { stroke: #0E0E0C; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="6"/>
+  <!-- P stem -->
+  <line class="fg" x1="9" y1="8" x2="9" y2="24" stroke-width="2.2"/>
+  <!-- P bowl -->
+  <path class="fg" d="M9 8 Q17 8 17 13.5 Q17 18.5 11.5 18.5 L9 18.5" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Baseline -->
+  <line class="fg2" x1="7" y1="24" x2="25" y2="24" stroke-width="0.8"/>
+  <!-- Page corner -->
+  <path class="fg2" d="M21 8 L25 8 L25 12 Z" stroke-width="0.9" fill="none"/>
+  <line class="fg2" x1="21" y1="8" x2="25" y2="12" stroke-width="0.7"/>
+</svg>

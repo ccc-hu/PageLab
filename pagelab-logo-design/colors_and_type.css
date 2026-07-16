@@ -1,0 +1,46 @@
+/* PageLab Logo Design — color & typography tokens */
+:root {
+  --pl-bg: #F8F7F2;
+  --pl-fg: #1A1A1A;
+  --pl-fg-muted: #6B6A65;
+  --pl-fg-subtle: #A3A29D;
+  --pl-card: #FFFFFF;
+  --pl-card-fg: #1A1A1A;
+  --pl-popover: #FFFFFF;
+  --pl-popover-fg: #1A1A1A;
+  --pl-primary: #1A1A1A;
+  --pl-primary-fg: #F8F7F2;
+  --pl-muted: #EDECE7;
+  --pl-muted-fg: #6B6A65;
+  --pl-border: #DDDBD4;
+  --pl-border-subtle: #E8E7E2;
+  --pl-input: #E8E7E2;
+  --pl-ring: #1A1A1A;
+  --pl-radius-sm: 4px;
+  --pl-radius-md: 8px;
+  --pl-radius-lg: 16px;
+
+  font-family: 'Source Serif 4', 'Georgia', 'Noto Serif SC', serif;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--pl-bg);
+  --color-foreground: var(--pl-fg);
+  --color-card: var(--pl-card);
+  --color-card-foreground: var(--pl-card-fg);
+  --color-popover: var(--pl-popover);
+  --color-popover-foreground: var(--pl-popover-fg);
+  --color-primary: var(--pl-primary);
+  --color-primary-foreground: var(--pl-primary-fg);
+  --color-muted: var(--pl-muted);
+  --color-muted-foreground: var(--pl-muted-fg);
+  --color-border: var(--pl-border);
+  --color-input: var(--pl-input);
+  --color-ring: var(--pl-ring);
+  --radius-sm: var(--pl-radius-sm);
+  --radius-md: var(--pl-radius-md);
+  --radius-lg: var(--pl-radius-lg);
+  --font-serif: 'Source Serif 4', Georgia, 'Noto Serif SC', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

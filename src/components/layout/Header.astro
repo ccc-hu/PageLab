@@ -1,0 +1,221 @@
+---
+/**
+ * 顶部导航
+ * 细到几乎看不见，滚动后变半透明白底
+ */
+import Logo from '@/components/ui/Logo.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href;
+---
+
+<header
+  class="site-header"
+  data-scrolled="false"
+  transition:persist
+>
+  <div class="header-inner">
+    <a href="/" class="logo-link" aria-label="PageLab 首页">
+      <Logo size="small" />
+    </a>
+
+    <div class="header-actions">
+      <nav class="nav" aria-label="主导航">
+        <a
+          href="/about"
+          class:list={['nav-link', { active: isActive('/about') }]}
+        >
+          About
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切换主题"
+        title="切换主题"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 3v18M3 12h18" opacity="0.3"></path>
+          <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: 72px;
+    background-color: transparent;
+    backdrop-filter: blur(0);
+    transition: background-color var(--duration-base) var(--ease-out),
+                backdrop-filter var(--duration-base) var(--ease-out),
+                border-color var(--duration-base) var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header[data-scrolled="true"] {
+    background-color: color-mix(in oklab, var(--color-bg) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--color-border-subtle);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 var(--spacing-10);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .nav-link {
+    font-size: var(--text-base);
+    color: var(--color-fg-muted);
+    transition: color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out);
+    position: relative;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-md);
+  }
+
+  .nav-link:hover {
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .nav-link.active {
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: var(--spacing-4);
+    right: var(--spacing-4);
+    bottom: 4px;
+    height: 1px;
+    background-color: var(--color-fg);
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-fg-muted);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-fg);
+    background-color: var(--color-bg-subtle);
+  }
+
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    transition: opacity var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle .icon-sun,
+  .theme-toggle .icon-moon,
+  .theme-toggle .icon-auto {
+    display: none;
+  }
+
+  :root[data-theme="light"] .theme-toggle .icon-sun,
+  :root[data-theme="dark"] .theme-toggle .icon-moon,
+  :root:not([data-theme]) .theme-toggle .icon-auto,
+  :root[data-theme="auto"] .theme-toggle .icon-auto {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 0 var(--spacing-6);
+    }
+  }
+</style>
+
+<script>
+  // 滚动检测：滚动后导航变实
+  const header = document.querySelector('.site-header') as HTMLElement;
+  if (header) {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 8;
+      header.dataset.scrolled = scrolled ? 'true' : 'false';
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+  }
+
+  // 主题切换
+  const themeToggle = document.getElementById('theme-toggle') as HTMLButtonElement;
+  if (themeToggle) {
+    const themes = ['auto', 'light', 'dark'] as const;
+    type Theme = typeof themes[number];
+
+    const getCurrentTheme = (): Theme => {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark' || stored === 'auto') return stored;
+      return 'auto';
+    };
+
+    const setTheme = (theme: Theme) => {
+      if (theme === 'auto') {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+    };
+
+    const nextTheme = (): Theme => {
+      const current = getCurrentTheme();
+      const idx = themes.indexOf(current);
+      return themes[(idx + 1) % themes.length];
+    };
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(nextTheme());
+    });
+  }
+</script>

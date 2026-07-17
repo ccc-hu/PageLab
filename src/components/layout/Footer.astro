@@ -4,6 +4,7 @@
  * 简洁，3 列：品牌 / 链接 / 版权
  */
 import Logo from '@/components/ui/Logo.astro';
+import { absPath } from '@/lib/paths';
 
 const year = new Date().getFullYear();
 ---
@@ -11,14 +12,14 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="/" class="footer-logo-link" aria-label="PageLab 首页">
+      <a href={absPath('/')} class="footer-logo-link" aria-label="PageLab 首页">
         <Logo size="small" />
       </a>
       <p class="text-subtle">静态个人作品发布平台</p>
     </div>
 
     <nav class="footer-links">
-      <a href="/about">About</a>
+      <a href={absPath('/about')}>About</a>
     </nav>
   </div>
 

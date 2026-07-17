@@ -7,6 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Card from '@/components/ui/Card.astro';
 import Logo from '@/components/ui/Logo.astro';
 import { getCollection } from 'astro:content';
+import { absPath, articlePath } from '@/lib/paths';
 
 const entries = await getCollection('articles');
 
@@ -15,30 +16,17 @@ const sorted = entries
   .filter((e) => !e.data.draft)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-// cover 路径转 URL：用 Astro 的 BASE_URL 自动加 base path
-// dev 时 BASE_URL = '/'，生产时（GitHub Pages）= '/PageLab/'
-const resolveCover = (cover: string, slug: string) => {
-  // 完整 URL 直接返回
+// cover 路径转 URL：用 BASE_URL 自动加 base path
+const resolveCover = (cover: string) => {
   if (cover.startsWith('http')) return cover;
-  // 去掉 cover 开头的 /（避免双斜杠）
-  const cleanCover = cover.replace(/^\//, '');
-  // 保证 base 末尾有一个 /（不论是 '/' 还是 '/PageLab'）
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-  return `${base}${cleanCover}`;
-};
-
-// URL 助手：/YYYY/MM/slug
-const buildHref = (date: Date, slug: string) => {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  return `/${y}/${m}/${slug}`;
+  return absPath(cover.startsWith('/') ? cover : `/${cover}`);
 };
 
 const items = sorted.map((c) => ({
-  href: buildHref(c.data.date, c.slug),
+  href: articlePath(c.data.date, c.slug),
   title: c.data.title,
   description: c.data.description,
-  cover: resolveCover(c.data.cover, c.slug),
+  cover: resolveCover(c.data.cover),
   date: c.data.date,
   number: c.data.number,
   category: c.data.category,

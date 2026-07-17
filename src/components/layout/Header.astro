@@ -4,9 +4,12 @@
  * 细到几乎看不见，滚动后变半透明白底
  */
 import Logo from '@/components/ui/Logo.astro';
+import { absPath } from '@/lib/paths';
 
 const path = Astro.url.pathname;
-const isActive = (href: string) => path === href;
+// 用 BASE_URL 后的 path 来比较 active 状态（去掉前缀后纯路径对比）
+const strippedPath = path.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => strippedPath === href;
 ---
 
 <header
@@ -15,14 +18,14 @@ const isActive = (href: string) => path === href;
   transition:persist
 >
   <div class="header-inner">
-    <a href="/" class="logo-link" aria-label="PageLab 首页">
+    <a href={absPath('/')} class="logo-link" aria-label="PageLab 首页">
       <Logo size="small" />
     </a>
 
     <div class="header-actions">
       <nav class="nav" aria-label="主导航">
         <a
-          href="/about"
+          href={absPath('/about')}
           class:list={['nav-link', { active: isActive('/about') }]}
         >
           About

@@ -6,6 +6,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Tag from '@/components/ui/Tag.astro';
+import { absPath } from '@/lib/paths';
 
 export async function getStaticPaths() {
   const entries = await getCollection('articles');
@@ -29,10 +30,10 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 
-// cover 路径：用 Astro 的 BASE_URL 自动加 base path
+// cover 路径：用 BASE_URL 自动加 base path
 const coverUrl = entry.data.cover.startsWith('http')
   ? entry.data.cover
-  : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${entry.data.cover.replace(/^\//, '')}`;
+  : absPath(entry.data.cover.startsWith('/') ? entry.data.cover : `/${entry.data.cover}`);
 
 const dateStr = entry.data.date.toISOString().slice(0, 10);
 const yearStr = String(entry.data.date.getFullYear());
@@ -58,9 +59,9 @@ const categoryLabels: Record<string, string> = {
   <article class="article">
     <!-- 面包屑 -->
     <nav class="breadcrumb text-subtle" aria-label="面包屑">
-      <a href="/">首页</a>
+      <a href={absPath('/')}>首页</a>
       <span>/</span>
-      <a href={`/${yearStr}/${monthStr}`}>{yearStr}.{monthStr}</a>
+      <a href={absPath(`/${yearStr}/${monthStr}`)}>{yearStr}.{monthStr}</a>
       <span>/</span>
       <span class="text-muted">{entry.data.title}</span>
     </nav>
@@ -111,7 +112,7 @@ const categoryLabels: Record<string, string> = {
 
     <!-- 底部导航 -->
     <footer class="article-footer">
-      <a href="/" class="back-link text-muted">← 回首页</a>
+      <a href={absPath('/')} class="back-link text-muted">← 回首页</a>
     </footer>
   </article>
 </BaseLayout>

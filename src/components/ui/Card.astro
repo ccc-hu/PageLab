@@ -21,7 +21,7 @@ const dateStr = date.toISOString().slice(0, 10);
 const numberStr = number !== undefined ? String(number).padStart(3, '0') : null;
 ---
 
-<a href={href} class="card" data-category={category ?? ''} data-title={title} data-description={description ?? ''} target="_blank" rel="noopener noreferrer">
+<a href={href} class="card" data-category={category ?? ''} data-title={title} data-description={description ?? ''}>
   <div class="card-cover">
     <div class="card-cover-placeholder" aria-hidden="true">
       <div class="card-cover-shimmer"></div>

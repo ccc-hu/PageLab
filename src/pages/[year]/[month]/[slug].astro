@@ -29,9 +29,10 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 
-const coverUrl = entry.data.cover.startsWith('http') || entry.data.cover.startsWith('/')
+// cover 路径：用 Astro 的 BASE_URL 自动加 base path
+const coverUrl = entry.data.cover.startsWith('http')
   ? entry.data.cover
-  : `/content/articles/${entry.slug}/${entry.data.cover.replace(/^\.\//, '')}`;
+  : `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${entry.data.cover.replace(/^\//, '')}`;
 
 const dateStr = entry.data.date.toISOString().slice(0, 10);
 const yearStr = String(entry.data.date.getFullYear());
